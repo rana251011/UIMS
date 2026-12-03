@@ -1,0 +1,348 @@
+{
+ "students": [
+  {
+   "id": "s1",
+   "data": {
+    "email": "ahmed.hassan@fci.tanta.edu.eg",
+    "name": "أحمد حسن",
+    "track": "ذكاء اصطناعي",
+    "year": 3
+   }
+  },
+  {
+   "id": "s10",
+   "data": {
+    "email": "omar.fathy@fci.tanta.edu.eg",
+    "name": "عمر فتحي",
+    "track": "نظم المعلومات",
+    "year": 3
+   }
+  },
+  {
+   "id": "s11",
+   "data": {
+    "email": "reem.ashraf@fci.tanta.edu.eg",
+    "name": "ريم أشرف",
+    "track": "هندسة برمجيات",
+    "year": 3
+   }
+  },
+  {
+   "id": "s12",
+   "data": {
+    "email": "mostafa.gamal@fci.tanta.edu.eg",
+    "name": "مصطفى جمال",
+    "track": "ذكاء اصطناعي",
+    "year": 3
+   }
+  },
+  {
+   "id": "s2",
+   "data": {
+    "email": "sara.mahmoud@fci.tanta.edu.eg",
+    "name": "سارة محمود",
+    "track": "هندسة برمجيات",
+    "year": 3
+   }
+  },
+  {
+   "id": "s3",
+   "data": {
+    "email": "mohamed.abdullah@fci.tanta.edu.eg",
+    "name": "محمد عبد الله",
+    "track": "شبكات وأمن المعلومات",
+    "year": 3
+   }
+  },
+  {
+   "id": "s4",
+   "data": {
+    "email": "mona.ibrahim@fci.tanta.edu.eg",
+    "name": "منى إبراهيم",
+    "track": "علوم البيانات",
+    "year": 3
+   }
+  },
+  {
+   "id": "s5",
+   "data": {
+    "email": "youssef.ali@fci.tanta.edu.eg",
+    "name": "يوسف علي",
+    "track": "نظم المعلومات",
+    "year": 3
+   }
+  },
+  {
+   "id": "s6",
+   "data": {
+    "email": "nour.khaled@fci.tanta.edu.eg",
+    "name": "نور الدين خالد",
+    "track": "هندسة برمجيات",
+    "year": 3
+   }
+  },
+  {
+   "id": "s7",
+   "data": {
+    "email": "hoda.samir@fci.tanta.edu.eg",
+    "name": "هدى سمير",
+    "track": "ذكاء اصطناعي",
+    "year": 3
+   }
+  },
+  {
+   "id": "s8",
+   "data": {
+    "email": "karim.mostafa@fci.tanta.edu.eg",
+    "name": "كريم مصطفى",
+    "track": "علوم البيانات",
+    "year": 3
+   }
+  },
+  {
+   "id": "s9",
+   "data": {
+    "email": "aya.tarek@fci.tanta.edu.eg",
+    "name": "آية طارق",
+    "track": "شبكات وأمن المعلومات",
+    "year": 3
+   }
+  }
+ ],
+ "opps": [
+  {
+   "id": "o1",
+   "data": {
+    "cap": 5,
+    "company": "Vision AI Labs",
+    "desc": "بناء نماذج تصنيف الصور وتجهيز البيانات باستخدام Python وPyTorch.",
+    "location": "طنطا",
+    "period": "8 أسابيع",
+    "status": "published",
+    "taken": 1,
+    "title": "متدرب تعلم آلة",
+    "track": "ذكاء اصطناعي"
+   }
+  },
+  {
+   "id": "o2",
+   "data": {
+    "cap": 4,
+    "company": "Delta Soft",
+    "desc": "تطوير واجهات REST وقواعد بيانات PostgreSQL ضمن فريق منتج.",
+    "location": "المنصورة",
+    "period": "6 أسابيع",
+    "status": "published",
+    "taken": 1,
+    "title": "متدرب Django Backend",
+    "track": "هندسة برمجيات"
+   }
+  },
+  {
+   "id": "o3",
+   "data": {
+    "cap": 3,
+    "company": "Nile Apps",
+    "desc": "تنفيذ واجهات React متجاوبة وتحسين تجربة المستخدم.",
+    "location": "عن بُعد",
+    "period": "6 أسابيع",
+    "status": "published",
+    "taken": 0,
+    "title": "متدرب واجهات أمامية",
+    "track": "هندسة برمجيات"
+   }
+  },
+  {
+   "id": "o4",
+   "data": {
+    "cap": 3,
+    "company": "SecureNet Egypt",
+    "desc": "اختبار الاختراق الأساسي ومراقبة الشبكات وإعداد جدران الحماية.",
+    "location": "القاهرة",
+    "period": "8 أسابيع",
+    "status": "published",
+    "taken": 0,
+    "title": "متدرب أمن شبكات",
+    "track": "شبكات وأمن المعلومات"
+   }
+  },
+  {
+   "id": "o5",
+   "data": {
+    "cap": 4,
+    "company": "Gharbia Analytics",
+    "desc": "تنظيف البيانات وبناء لوحات Power BI وتقارير أسبوعية.",
+    "location": "طنطا",
+    "period": "6 أسابيع",
+    "status": "published",
+    "taken": 0,
+    "title": "محلل بيانات مبتدئ",
+    "track": "علوم البيانات"
+   }
+  },
+  {
+   "id": "o6",
+   "data": {
+    "cap": 2,
+    "company": "Masr Systems",
+    "desc": "تحليل متطلبات وتهيئة وحدات نظام موارد المؤسسات.",
+    "location": "طنطا",
+    "period": "6 أسابيع",
+    "status": "published",
+    "taken": 2,
+    "title": "متدرب نظم ERP",
+    "track": "نظم المعلومات"
+   }
+  },
+  {
+   "id": "o7",
+   "data": {
+    "cap": 3,
+    "company": "Hurouf Tech",
+    "desc": "معالجة النصوص العربية وبناء روبوتات محادثة.",
+    "location": "عن بُعد",
+    "period": "8 أسابيع",
+    "status": "published",
+    "taken": 0,
+    "title": "متدرب NLP عربي",
+    "track": "ذكاء اصطناعي"
+   }
+  },
+  {
+   "id": "o8",
+   "data": {
+    "cap": 3,
+    "company": "DataBridge",
+    "desc": "تصميم مخططات قواعد البيانات وضبط أداء الاستعلامات.",
+    "location": "الإسكندرية",
+    "period": "6 أسابيع",
+    "status": "published",
+    "taken": 0,
+    "title": "متدرب قواعد بيانات",
+    "track": "نظم المعلومات"
+   }
+  }
+ ],
+ "requests": [
+  {
+   "id": "q1",
+   "data": {
+    "at": 1764700000000,
+    "cap": 3,
+    "company": "Orbit Startups",
+    "desc": "تطوير تطبيق Flutter للتجارة الإلكترونية.",
+    "email": "hr@orbit.example.com",
+    "loc": "طنطا – 6 أسابيع",
+    "status": "pending",
+    "title": "متدرب تطبيقات موبايل",
+    "track": "هندسة برمجيات"
+   }
+  },
+  {
+   "id": "q2",
+   "data": {
+    "at": 1764710000000,
+    "cap": 2,
+    "company": "CloudWave",
+    "desc": "إدارة CI/CD وحاويات Docker.",
+    "email": "jobs@cloudwave.example.com",
+    "loc": "عن بُعد – 8 أسابيع",
+    "status": "pending",
+    "title": "متدرب DevOps",
+    "track": "شبكات وأمن المعلومات"
+   }
+  },
+  {
+   "id": "q3",
+   "data": {
+    "at": 1764720000000,
+    "cap": 4,
+    "company": "InsightLab",
+    "desc": "تحليل بيانات المبيعات وبناء نماذج تنبؤ.",
+    "email": "talent@insightlab.example.com",
+    "loc": "القاهرة – 6 أسابيع",
+    "status": "pending",
+    "title": "متدرب تحليل بيانات",
+    "track": "علوم البيانات"
+   }
+  }
+ ],
+ "regs": [
+  {
+   "id": "s10",
+   "data": {
+    "at": 1764560000000,
+    "company": "Masr Systems",
+    "name": "عمر فتحي",
+    "oid": "o6",
+    "phone": "01555555555",
+    "sid": "s10",
+    "status": "registered",
+    "title": "متدرب نظم ERP",
+    "track": "نظم المعلومات"
+   }
+  },
+  {
+   "id": "s2",
+   "data": {
+    "at": 1764600000000,
+    "company": "Delta Soft",
+    "name": "سارة محمود",
+    "oid": "o2",
+    "phone": "01012345678",
+    "proof": {
+     "file": "sara_certificate.pdf",
+     "hours": 120,
+     "status": "pending"
+    },
+    "sid": "s2",
+    "status": "registered",
+    "title": "متدرب Django Backend",
+    "track": "هندسة برمجيات"
+   }
+  },
+  {
+   "id": "s5",
+   "data": {
+    "at": 1764550000000,
+    "company": "Masr Systems",
+    "name": "يوسف علي",
+    "oid": "o6",
+    "phone": "01234567890",
+    "sid": "s5",
+    "status": "registered",
+    "title": "متدرب نظم ERP",
+    "track": "نظم المعلومات"
+   }
+  },
+  {
+   "id": "s7",
+   "data": {
+    "at": 1764500000000,
+    "company": "Vision AI Labs",
+    "name": "هدى سمير",
+    "oid": "o1",
+    "phone": "01198765432",
+    "proof": {
+     "file": "hoda_proof.png",
+     "hours": 160,
+     "status": "verified"
+    },
+    "sid": "s7",
+    "status": "completed",
+    "title": "متدرب تعلم آلة",
+    "track": "ذكاء اصطناعي"
+   }
+  }
+ ],
+ "feedback": [
+  {
+   "id": "s7",
+   "data": {
+    "name": "هدى سمير",
+    "rating": 5,
+    "text": "تجربة ممتازة وتعلمت الكثير عن بناء النماذج."
+   }
+  }
+ ]
+}

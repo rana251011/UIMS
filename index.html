@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نظام إدارة التدريب الجامعي – جامعة طنطا</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--t:#0d8a96;--td:#0a6f79;--y:#f5b800;--bg:#f6f8f9;--c:#fff;--tx:#2b2f33;--mu:#6b7378;--bd:#e3e8ea;--ok:#1b8a4b;--no:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12181a;--c:#1b2326;--tx:#e8eef0;--mu:#9aa6ab;--bd:#2a3539}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;line-height:1.6}
+header{background:var(--c);display:flex;align-items:center;justify-content:space-between;padding:10px 5%;border-bottom:1px solid var(--bd);gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;cursor:pointer}
+.logo i{width:44px;height:44px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;color:#fff;font-size:1.2rem}
+.logo small{display:block;color:var(--t);font-size:.8rem;font-family:serif;font-weight:400}
+.btn{background:var(--y);color:#222;border:0;border-radius:6px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.t{background:var(--t);color:#fff}.btn.o{background:none;border:1px solid var(--t);color:var(--t)}.btn.r{background:var(--no);color:#fff}.btn.g{background:var(--ok);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.s{padding:4px 12px;font-size:.85rem}
+nav{background:var(--t);display:flex;gap:4px;padding:0 5%;overflow-x:auto}
+nav a{color:#fff;padding:14px 16px;text-decoration:none;white-space:nowrap;cursor:pointer;font-weight:600}
+nav a.on,nav a:hover{background:var(--td)}
+main{max-width:1100px;margin:0 auto;padding:24px 5% 60px}
+h1{font-size:1.5rem;margin:6px 0 4px}h2{font-size:1.15rem;margin:0 0 10px;color:var(--t)}
+.bar{background:var(--t);color:#fff;border-radius:6px;padding:14px 20px;margin:18px 0;text-decoration:underline;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--c);border-radius:8px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.svc{display:flex;align-items:center;gap:14px;cursor:pointer;min-height:100px;transition:.15s}.svc:hover{transform:translateY(-3px)}
+.svc svg{width:56px;height:56px;stroke:var(--t);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.9rem}
+input,select,textarea{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tag{display:inline-block;background:rgba(13,138,150,.12);color:var(--t);border-radius:20px;padding:1px 12px;font-size:.8rem;font-weight:600}
+.tag.ok{background:rgba(27,138,75,.14);color:var(--ok)}.tag.no{background:rgba(192,57,43,.14);color:var(--no)}.tag.w{background:rgba(245,184,0,.2);color:#9a7400}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--c);border-radius:8px;padding:14px;text-align:center;border-top:4px solid var(--t)}.stat b{font-size:1.9rem;color:var(--t);display:block}
+table{width:100%;border-collapse:collapse;background:var(--c);border-radius:8px;overflow:hidden;font-size:.9rem}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--bd)}th{background:var(--t);color:#fff}
+.sc{overflow-x:auto}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.muted{color:var(--mu);font-size:.85rem}.hint{background:rgba(245,184,0,.15);border-radius:6px;padding:8px 12px;font-size:.85rem;margin-top:10px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--td);color:#fff;padding:10px 22px;border-radius:30px;display:none;z-index:9}
+.bar2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo" data-go="home"><i>ط</i><div>جامعة طنطا<small>Tanta University</small></div></div>
+ <div id="who"></div>
+</header>
+<nav id="nav"></nav>
+<main id="app"><p class="muted">جارٍ تحميل البيانات…</p></main>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TRACKS=['ذكاء اصطناعي','هندسة برمجيات','شبكات وأمن المعلومات','نظم المعلومات','علوم البيانات'];
+const IC={
+ stu:'<path d="M12 3 2 8l10 5 10-5-10-5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',
+ opp:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
+ co:'<path d="M4 21V5l8-2v18M12 9h8v12M7 8v1M7 12v1M7 16v1M16 13v1M16 17v1"/>',
+ adm:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3zM9 12l2 2 4-4"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h2M12 14h2M16 14h2"/>',
+ doc:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24">${IC[n]}</svg>`;
+let db,S={students:[],opps:[],regs:[],requests:[],feedback:[]},me=null,isAdmin=false,tab='dash',route=location.hash.slice(1)||'home';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2800)};
+const pub=()=>S.opps.filter(o=>o.status==='published');
+const left=o=>Math.max(0,o.cap-o.taken);
+const myReg=()=>me&&S.regs.find(r=>r.id===me.id);
+
+function go(r){route=r;try{location.hash=r}catch(e){}render()}
+addEventListener('hashchange',()=>{route=location.hash.slice(1)||'home';render()});
+
+function render(){
+ const links=[['home','الرئيسية'],['opps','الفرص التدريبية'],['student','بوابة الطالب'],['company','للشركات'],['admin','وحدة IT']];
+ $('#nav').innerHTML=links.map(([k,l])=>`<a class="${route===k?'on':''}" data-go="${k}">${l}</a>`).join('');
+ $('#who').innerHTML=me?`<span class="muted">${esc(me.name)}</span> <button class="btn s o" data-act="out">خروج</button>`:isAdmin?`<span class="muted">مسؤول IT</span> <button class="btn s o" data-act="out">خروج</button>`:'';
+ const v={home,opps,student,company,admin}[route]||home;
+ if(!db){$('#app').innerHTML='<div class="card">تعذّر الاتصال بالخادم. حاول مرة أخرى لاحقاً.</div>';return}
+ const f=document.activeElement;if(f&&/INPUT|TEXTAREA|SELECT/.test(f.tagName)&&f.id)return; // don't wipe typing on live updates
+ $('#app').innerHTML=v();
+}
+
+function home(){
+ const cards=[['stu','student','بوابة الطالب – التسجيل والمتابعة'],['opp','opps','الفرص التدريبية حسب المسار'],['co','company','تقديم فرصة تدريب (للشركات)'],['adm','admin','لوحة وحدة IT'],['cal','opps','الفرص المتاحة الآن'],['doc','student','رفع إثبات إتمام التدريب']];
+ const st=stats();
+ return `<h1>خدمات التدريب الصيفي</h1><div class="muted">الرئيسية / نظام إدارة التدريب الجامعي (UIMS) – كلية الحاسبات والمعلومات</div>
+ <div class="bar">التقديم للخدمات الالكترونية</div>
+ <div class="stats"><div class="stat"><b>${st.opps}</b>فرصة منشورة</div><div class="stat"><b>${st.seats}</b>مقعد متاح</div><div class="stat"><b>${st.regs}</b>تسجيل</div><div class="stat"><b>${st.done}</b>أتموا التدريب</div></div>
+ <div class="grid">${cards.map(([i,r,t])=>`<div class="card svc" data-go="${r}">${ic(i)}<b>${t}</b></div>`).join('')}</div>`;
+}
+function stats(){return{opps:pub().length,seats:pub().reduce((a,o)=>a+left(o),0),regs:S.regs.length,done:S.regs.filter(r=>r.status==='completed').length}}
+
+function oppCard(o,apply){
+ const mine=myReg(),full=left(o)===0;
+ return `<div class="card"><div class="bar2"><b>${esc(o.title)}</b><span class="tag">${esc(o.track)}</span></div>
+ <div class="muted">${esc(o.company)} • ${esc(o.location)} • ${esc(o.period)}</div><p>${esc(o.desc)}</p>
+ <div class="bar2"><span class="tag ${full?'no':'ok'}">${full?'اكتملت المقاعد':'متبقي '+left(o)+' من '+o.cap}</span>
+ ${apply?`<button class="btn s" data-act="apply" data-id="${esc(o.id)}" ${full||mine?'disabled':''}>${mine&&mine.oid===o.id?'مسجّل':'تقديم'}</button>`:''}</div></div>`;
+}
+function opps(){
+ const t=window._ft||'';
+ const l=pub().filter(o=>!t||o.track===t);
+ return `<h1>الفرص التدريبية</h1><div class="bar2"><span class="muted">المعتمدة من وحدة IT فقط</span>
+ <select id="ft" style="max-width:260px"><option value="">كل المسارات</option>${TRACKS.map(x=>`<option ${x===t?'selected':''}>${x}</option>`).join('')}</select></div><br>
+ <div class="grid">${l.map(o=>oppCard(o,false)).join('')||'<p class="muted">لا توجد فرص.</p>'}</div>
+ <div class="hint">للتسجيل على فرصة سجّل الدخول من بوابة الطالب. فرص خارجية: LinkedIn • Wuzzuf • Forage (غير رسمية).</div>`;
+}
+
+function student(){
+ if(!me)return `<h1>بوابة الطالب</h1><div class="card" style="max-width:460px"><label>البريد الجامعي</label><input id="em" type="email" placeholder="name@fci.tanta.edu.eg" dir="ltr"><br><br><button class="btn t" data-act="login">دخول</button>
+ <div class="hint">للتجربة: <b dir="ltr">ahmed.hassan@fci.tanta.edu.eg</b> (يُسمح لطلاب الفرقة الثالثة المسجلين فقط)</div></div>`;
+ const r=myReg(),tr=window._st||me.track;
+ const my=r?`<div class="card"><h2>تسجيلي</h2><b>${esc(r.title)}</b> – ${esc(r.company)}<br>الحالة: <span class="tag ${r.status==='completed'?'ok':'w'}">${r.status==='completed'?'مكتمل':'مسجّل'}</span>
+ ${r.proof?` • الإثبات: <span class="tag ${r.proof.status==='verified'?'ok':r.proof.status==='rejected'?'no':'w'}">${{verified:'تم التحقق',rejected:'مرفوض',pending:'قيد المراجعة'}[r.proof.status]}</span> (${esc(r.proof.file)} – ${esc(r.proof.hours)} ساعة)`:''}
+ ${r.status!=='completed'&&(!r.proof||r.proof.status==='rejected')?`<h2 style="margin-top:14px">رفع إثبات الإتمام</h2><div class="row"><div><label>الملف (PDF/JPG/PNG حتى 2MB)</label><input id="pf" type="file" accept=".pdf,.jpg,.jpeg,.png"></div><div><label>عدد ساعات التدريب</label><input id="ph2" type="number" min="1"></div></div><br><button class="btn t" data-act="proof">إرسال الإثبات</button>`:''}
+ ${r.status==='completed'&&!S.feedback.find(f=>f.id===me.id)?`<h2 style="margin-top:14px">تقييم التجربة</h2><select id="rt"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><br><br><textarea id="fb" rows="2" placeholder="رأيك في التدريب"></textarea><br><br><button class="btn t" data-act="fb">إرسال</button>`:''}</div><br>`:'';
+ return `<h1>أهلاً ${esc(me.name)}</h1><div class="muted">مسارك: ${esc(me.track)}</div><br>${my}
+ ${r?'':`<div class="row"><div><label>المسار</label><select id="st">${TRACKS.map(x=>`<option ${x===tr?'selected':''}>${x}</option>`).join('')}</select></div><div><label>رقم الهاتف</label><input id="ph" dir="ltr" placeholder="01XXXXXXXXX"></div></div><br>
+ <div class="grid">${pub().filter(o=>o.track===tr).map(o=>oppCard(o,true)).join('')||'<p class="muted">لا توجد فرص داخلية في هذا المسار حالياً. جرّب LinkedIn أو Wuzzuf أو Forage (استكشاف خارجي غير رسمي).</p>'}</div>`}`;
+}
+
+function company(){
+ return `<h1>تقديم فرصة تدريب</h1><div class="muted">لا تحتاج إلى حساب – تُراجع الطلبات من وحدة IT قبل النشر.</div><br>
+ <div class="card"><div class="row"><div><label>اسم الشركة</label><input id="cn"></div><div><label>البريد الإلكتروني</label><input id="ce" type="email" dir="ltr"></div>
+ <div><label>عنوان الفرصة</label><input id="ct"></div><div><label>المسار</label><select id="ck">${TRACKS.map(x=>`<option>${x}</option>`).join('')}</select></div>
+ <div><label>عدد المقاعد</label><input id="cc" type="number" min="1"></div><div><label>المدة والموقع</label><input id="cl" placeholder="6 أسابيع – طنطا / عن بُعد"></div></div>
+ <label>الوصف</label><textarea id="cd" rows="3"></textarea><br><br><button class="btn t" data-act="req">إرسال الطلب</button></div>`;
+}
+
+function admin(){
+ if(!isAdmin)return `<h1>وحدة IT</h1><div class="card" style="max-width:380px"><label>رمز المسؤول</label><input id="ac" type="password"><br><br><button class="btn t" data-act="alogin">دخول</button></div>`;
+ const st=stats(),pr=S.requests.filter(r=>r.status==='pending'),pf=S.regs.filter(r=>r.proof&&r.proof.status==='pending');
+ const nodone=S.students.length-st.done;
+ const T=[['dash','لوحة المؤشرات'],['req','الطلبات ('+pr.length+')'],['prf','الإثباتات ('+pf.length+')'],['reg','التسجيلات'],['fbk','التقييمات']];
+ let b='';
+ if(tab==='dash')b=`<button class="btn s o" data-act="seed">تهيئة قاعدة البيانات وتحميل البيانات التجريبية</button><br><br><div class="stats"><div class="stat"><b>${S.students.length}</b>طالب مؤهل</div><div class="stat"><b>${st.regs}</b>مسجّل</div><div class="stat"><b>${st.done}</b>مكتمل</div><div class="stat"><b>${nodone}</b>لم يُكملوا</div><div class="stat"><b>${st.seats}</b>مقاعد متبقية</div></div>
+ <div class="card"><h2>الإقبال حسب المسار</h2>${TRACKS.map(t=>{const n=S.regs.filter(r=>r.track===t).length;return `<div class="bar2"><span>${t}</span><b>${n}</b></div><div style="background:var(--bd);border-radius:4px;height:8px;margin:2px 0 8px"><div style="background:var(--t);height:8px;border-radius:4px;width:${Math.min(100,n*20)}%"></div></div>`}).join('')}</div>`;
+ if(tab==='req')b=`<div class="grid">${S.requests.map(r=>`<div class="card"><div class="bar2"><b>${esc(r.title)}</b><span class="tag ${r.status==='approved'?'ok':r.status==='rejected'?'no':'w'}">${{pending:'معلّق',approved:'معتمد',rejected:'مرفوض'}[r.status]}</span></div><div class="muted">${esc(r.company)} • ${esc(r.email)}</div><p>${esc(r.track)} • ${esc(r.cap)} مقعد<br>${esc(r.desc)}</p>
+ ${r.status==='pending'?`<button class="btn s g" data-act="appr" data-id="${r.id}">اعتماد ونشر</button> <button class="btn s r" data-act="rej" data-id="${r.id}">رفض</button>`:''}</div>`).join('')||'<p class="muted">لا طلبات.</p>'}</div>`;
+ if(tab==='prf')b=`<div class="sc"><table><tr><th>الطالب</th><th>الفرصة</th><th>الملف</th><th>الساعات</th><th>الحالة</th><th></th></tr>${S.regs.filter(r=>r.proof).map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.company)}</td><td>${esc(r.proof.file)}</td><td>${esc(r.proof.hours)}</td><td>${esc(r.proof.status)}</td><td>${r.proof.status==='pending'?`<button class="btn s g" data-act="ver" data-id="${r.id}">تحقق</button> <button class="btn s r" data-act="rjp" data-id="${r.id}">رفض</button>`:''}</td></tr>`).join('')}</table></div>`;
+ if(tab==='reg')b=`<button class="btn s t" data-act="csv">تصدير CSV</button><br><br><div class="sc"><table><tr><th>الطالب</th><th>المسار</th><th>الشركة</th><th>الهاتف</th><th>الحالة</th></tr>${S.regs.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.track)}</td><td>${esc(r.company)}</td><td dir="ltr">${esc(r.phone)}</td><td>${r.status==='completed'?'مكتمل':'مسجّل'}</td></tr>`).join('')}</table></div>`;
+ if(tab==='fbk')b=`<div class="grid">${S.feedback.map(f=>`<div class="card"><b>${'★'.repeat(f.rating)}</b> ${esc(f.name)}<p>${esc(f.text)}</p></div>`).join('')||'<p class="muted">لا تقييمات.</p>'}</div>`;
+ return `<h1>لوحة وحدة IT</h1><div class="tabs">${T.map(([k,l])=>`<button class="btn s ${tab===k?'t':'o'}" data-tab="${k}">${l}</button>`).join('')}</div>${b}`;
+}
+
+const get=id=>(S.regs.find(r=>r.id===id)||S.requests.find(r=>r.id===id));
+function makeDb(){
+ const api=(m,p,b)=>fetch('/api/'+p,{method:m,headers:{'Content-Type':'application/json','x-sid':me?me.id:''},body:b?JSON.stringify(b):undefined})
+  .then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j});
+ const doc=(c,id)=>({id,get:async()=>{const d=await api('GET',`c/${c}/${id}`).catch(()=>null);return{id,exists:!!d,data:()=>d}},
+  set:d=>api('PUT',`c/${c}/${id}`,d),update:d=>api('PATCH',`c/${c}/${id}`,d)});
+ const col=c=>({doc:id=>doc(c,id),add:d=>api('POST','c/'+c,d),
+  onSnapshot(next,err){const tick=async()=>{try{const rows=await api('GET','c/'+c);next({docs:rows.map(r=>({id:r.id,data:()=>r.data}))})}catch(e){err&&err(e)}};
+   tick();addEventListener('refresh',tick);const h=setInterval(tick,4000);return()=>clearInterval(h)}});
+ return{doc:p=>{const[c,id]=p.split('/');return doc(c,id)},collection:col,api};
+}
+const A={
+ out(){fetch('/api/logout',{method:'POST'});me=null;isAdmin=false;go('home')},
+ async login(){const e=$('#em').value.trim().toLowerCase();try{me=await db.api('POST','login',{email:e});window._st=me.track;dispatchEvent(new Event('refresh'));render()}catch(x){toast(x.message)}},
+ async alogin(){try{await db.api('POST','admin-login',{code:$('#ac').value});isAdmin=true;dispatchEvent(new Event('refresh'));render()}catch(x){toast(x.message)}},
+ async apply(b){const ph=$('#ph').value.trim();if(!/^01\d{9}$/.test(ph))return toast('أدخل رقم هاتف مصري صحيح');
+  try{await db.api('POST','apply',{sid:me.id,oid:b.dataset.id,phone:ph});toast('تم التسجيل بنجاح')}catch(x){toast(x.message)}},
+ async proof(){const f=$('#pf').files[0],h=+$('#ph2').value;if(!f||!h)return toast('أكمل الملف وعدد الساعات');
+  if(f.size>2*1048576)return toast('الحد الأقصى 2MB');if(!/\.(pdf|jpe?g|png)$/i.test(f.name))return toast('صيغة غير مدعومة');
+  await db.doc('regs/'+me.id).update({proof:{file:f.name,hours:h,status:'pending'}});toast('تم إرسال الإثبات')},
+ async fb(){await db.doc('feedback/'+me.id).set({name:me.name,rating:+$('#rt').value,text:$('#fb').value.trim()});toast('شكراً لتقييمك')},
+ async req(){const v=id=>$('#'+id).value.trim(),d={company:v('cn'),email:v('ce'),title:v('ct'),track:v('ck'),cap:+v('cc'),loc:v('cl'),desc:v('cd')};
+  if(!d.company||!/^\S+@\S+\.\S+$/.test(d.email)||!d.title||!(d.cap>0))return toast('أكمل الحقول المطلوبة');
+  await db.collection('requests').add({...d,status:'pending',at:Date.now()});toast('تم إرسال الطلب لوحدة IT');go('home')},
+ async appr(b){const r=get(b.dataset.id);await db.collection('opps').add({title:r.title,company:r.company,track:r.track,cap:r.cap,taken:0,location:r.loc||'—',period:'—',desc:r.desc,status:'published'});await db.doc('requests/'+r.id).update({status:'approved'});toast('تم النشر')},
+ async rej(b){await db.doc('requests/'+b.dataset.id).update({status:'rejected'})},
+ async ver(b){const r=get(b.dataset.id);await db.doc('regs/'+r.id).update({status:'completed',proof:{...r.proof,status:'verified'}})},
+ async rjp(b){const r=get(b.dataset.id);await db.doc('regs/'+r.id).update({proof:{...r.proof,status:'rejected'}})},
+ async seed(){const r=await db.api('POST','seed');toast('تمت التهيئة – أُضيف '+r.inserted+' سجل')},
+ async csv(){const rows=[['name','track','company','phone','status'],...S.regs.map(r=>[r.name,r.track,r.company,r.phone,r.status])];
+  const blob=new Blob(['\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='registrations.csv';a.click()}
+};
+document.addEventListener('click',async e=>{
+ const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
+ const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;return render()}
+ const b=e.target.closest('[data-act]');if(b){try{await A[b.dataset.act](b)}catch(x){toast(x.message||'حدث خطأ، حاول مرة أخرى')}dispatchEvent(new Event('refresh'));}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='ft'){window._ft=e.target.value;document.activeElement.blur();render()}
+ if(e.target.id==='st'){window._st=e.target.value;document.activeElement.blur();render()}
+});
+(async()=>{
+ const t=setTimeout(()=>{if(!db)render()},10000);
+ db=makeDb();
+ clearTimeout(t);
+ if(!db)return render();
+ Object.keys(S).forEach(k=>db.collection(k).onSnapshot(s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}));
+ render();
+})();
+</script>
+</body>
+</html>
